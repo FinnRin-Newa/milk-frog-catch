@@ -1,0 +1,191 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  min-height: 100%;
+  background: linear-gradient(180deg, #fff8e1 0%, #ffecb3 55%, #ffe082 100%);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  color: #4e342e;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.page {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 10px 12px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 4px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.top-actions { display: flex; gap: 8px; }
+
+.icon-btn {
+  width: 40px; height: 40px;
+  border: none; border-radius: 12px;
+  background: #fff;
+  font-size: 19px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,.12);
+}
+.icon-btn:active { transform: scale(.92); }
+
+.game-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(120, 72, 0, .25);
+  background: #bfe8ff;
+  touch-action: none;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 480 / 720;
+}
+
+.hud {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px 14px;
+  pointer-events: none;
+  font-weight: 700;
+}
+
+.score-box, .best-box {
+  background: rgba(255,255,255,.92);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 16px;
+  margin-bottom: 6px;
+  display: inline-block;
+  box-shadow: 0 2px 6px rgba(0,0,0,.12);
+}
+.score-box span, .best-box span { color: #e65100; }
+.best-box { font-size: 13px; background: rgba(255,255,255,.75); }
+
+.hud-right { text-align: right; }
+.lives { font-size: 20px; letter-spacing: 2px; text-shadow: 0 2px 4px rgba(0,0,0,.2); }
+.combo {
+  display: inline-block;
+  margin-top: 6px;
+  background: #ff5722;
+  color: #fff;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 15px;
+  box-shadow: 0 2px 8px rgba(255,87,34,.5);
+  animation: pop .18s ease;
+}
+@keyframes pop { 0% { transform: scale(.6); } 100% { transform: scale(1); } }
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,248,225,.96), rgba(255,236,179,.94));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  gap: 12px;
+  z-index: 5;
+}
+
+.hero-frog {
+  max-height: 260px;
+  max-width: 70%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(0,0,0,.18));
+}
+.hero-frog.small { max-height: 170px; }
+.bounce { animation: bounce 1s ease infinite; }
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+.overlay h1 { font-size: 34px; letter-spacing: 2px; }
+.overlay h2 { font-size: 30px; }
+.subtitle { font-size: 15px; color: #8d6e63; line-height: 1.5; }
+
+.rules {
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px 18px;
+  font-size: 15px;
+  line-height: 2;
+  text-align: left;
+  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+.big-btn {
+  border: none;
+  border-radius: 999px;
+  background: #ffb300;
+  color: #4e342e;
+  font-size: 20px;
+  font-weight: 800;
+  padding: 14px 44px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #ff8f00, 0 8px 16px rgba(0,0,0,.15);
+  transition: transform .08s ease;
+}
+.big-btn:hover { transform: translateY(-2px); }
+.big-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #ff8f00; }
+
+.ghost-btn {
+  border: 2px solid #ffb300;
+  border-radius: 999px;
+  background: #fff;
+  color: #e65100;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 10px 26px;
+  cursor: pointer;
+}
+.ghost-btn:active { transform: scale(.96); }
+
+.controls-hint { font-size: 13px; color: #a1887f; line-height: 1.6; }
+.best-line { font-size: 14px; color: #8d6e63; }
+.new-record {
+  font-size: 19px;
+  font-weight: 800;
+  color: #e65100;
+  animation: pop .3s ease;
+}
+.final-score { font-size: 22px; font-weight: 800; }
+.final-score span { font-size: 40px; color: #e65100; }
+.share-tip { font-size: 13px; color: #43a047; }
+
+.foot { font-size: 13px; color: #a1887f; }
+
+.hidden { display: none !important; }
+
+@media (max-width: 380px) {
+  .overlay h1 { font-size: 28px; }
+  .hero-frog { max-height: 200px; }
+  .rules { font-size: 14px; }
+}

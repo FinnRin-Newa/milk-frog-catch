@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>奶蛙接奶瓶 · Milk Frog Catch</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="logo">🐸 奶蛙接奶瓶</div>
+    <div class="top-actions">
+      <button id="muteBtn" class="icon-btn" title="音效开关">🔊</button>
+      <button id="pauseBtn" class="icon-btn" title="暂停">⏸️</button>
+    </div>
+  </header>
+
+  <div class="game-wrap">
+    <canvas id="game" width="480" height="720"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hud hidden">
+      <div class="hud-left">
+        <div class="score-box">分数 <span id="score">0</span></div>
+        <div class="best-box">最高 <span id="best">0</span></div>
+      </div>
+      <div class="hud-right">
+        <div id="lives" class="lives">❤️❤️❤️</div>
+        <div id="combo" class="combo hidden">连击 x2 🔥</div>
+      </div>
+    </div>
+
+    <!-- 开始界面 -->
+    <div id="startScreen" class="overlay">
+      <img src="assets/frog-side.png" alt="奶蛙" class="hero-frog">
+      <h1>奶蛙接奶瓶</h1>
+      <p class="subtitle">Milk Frog Catch · 奶蛙饿了，快接住从天而降的奶瓶！</p>
+      <div class="rules">
+        <div>🥛 接住 <b>奶瓶</b>：+10 分，金奶瓶 +30 分</div>
+        <div>🤢 别碰 <b>过期牛奶</b> 和 <b>炸弹</b>：扣 1 条命</div>
+        <div>🔥 连续接住有连击加分，漏接就断连击</div>
+        <div>❤️ 一共 3 条命，看看你能撑多久</div>
+      </div>
+      <button id="startBtn" class="big-btn">开始游戏</button>
+      <p class="controls-hint">操作：← → 或 A / D 移动 · 鼠标移动 / 手指拖动也可以 · P 暂停</p>
+      <p class="best-line">最高分：<span id="startBest">0</span></p>
+    </div>
+
+    <!-- 暂停界面 -->
+    <div id="pauseScreen" class="overlay hidden">
+      <h2>暂停啦</h2>
+      <p class="subtitle">奶蛙正在原地发呆……</p>
+      <button id="resumeBtn" class="big-btn">继续玩</button>
+      <button id="restartBtnPause" class="ghost-btn">重新开始</button>
+    </div>
+
+    <!-- 结束界面 -->
+    <div id="overScreen" class="overlay hidden">
+      <img src="assets/frog-side.png" alt="奶蛙" class="hero-frog small bounce">
+      <h2>游戏结束</h2>
+      <p id="newRecord" class="new-record hidden">🎉 新纪录！奶蛙为你骄傲！</p>
+      <div class="final-score">得分 <span id="finalScore">0</span></div>
+      <p class="best-line">最高分：<span id="finalBest">0</span> · 接住奶瓶：<span id="caughtCount">0</span> 瓶</p>
+      <button id="restartBtn" class="big-btn">再来一局</button>
+      <button id="shareBtn" class="ghost-btn">复制我的成绩</button>
+      <p id="shareTip" class="share-tip hidden">已复制，去炫耀吧！🐸</p>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>🐸 奶蛙出品 · 纯前端小游戏，打开就能玩</span>
+  </footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
